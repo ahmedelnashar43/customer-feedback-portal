@@ -1,8 +1,9 @@
 // Chakra Imports
 import { Box, Breadcrumb, BreadcrumbItem, BreadcrumbLink, Flex, Link, Text, useColorModeValue } from '@chakra-ui/react';
 import PropTypes from 'prop-types';
-import React, { useState, useEffect } from 'react';
+import React, { useContext, useState, useEffect } from 'react';
 import AdminNavbarLinks from 'components/navbar/NavbarLinksAdmin';
+import { SidebarContext } from 'contexts/SidebarContext';
 
 export default function AdminNavbar(props) {
 	const [ scrolled, setScrolled ] = useState(false);
@@ -16,6 +17,7 @@ export default function AdminNavbar(props) {
 	});
 
 	const { secondary, message, brandText } = props;
+	const { toggleSidebar: sidebarHidden } = useContext(SidebarContext) || {};
 
 	// Here are all the props that may change depending on navbar's type or state.(secondary, variant, scrolled)
 	let mainText = useColorModeValue('navy.700', 'white');
@@ -76,8 +78,8 @@ export default function AdminNavbar(props) {
 				base: 'calc(100vw - 6%)',
 				md: 'calc(100vw - 8%)',
 				lg: 'calc(100vw - 6%)',
-				xl: 'calc(100vw - 350px)',
-				'2xl': 'calc(100vw - 365px)'
+				xl: sidebarHidden ? 'calc(100vw - 50px)' : 'calc(100vw - 350px)',
+				'2xl': sidebarHidden ? 'calc(100vw - 65px)' : 'calc(100vw - 365px)'
 			}}>
 			<Flex
 				w='100%'

@@ -3,6 +3,7 @@ import {
   Button,
   Flex,
   Icon,
+  IconButton,
   Input,
   Modal,
   ModalBody,
@@ -23,7 +24,9 @@ import {
 import { SearchBar } from 'components/navbar/searchBar/SearchBar';
 import { SidebarResponsive } from 'components/sidebar/Sidebar';
 import PropTypes from 'prop-types';
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
+import { SidebarContext } from 'contexts/SidebarContext';
+import { IoMenuOutline } from 'react-icons/io5';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from 'contexts/AuthContext';
 import { IoMdMoon, IoMdSunny } from 'react-icons/io';
@@ -32,6 +35,7 @@ import { enablePublicIntake } from 'services/publicComplaints';
 
 export default function HeaderLinks(props) {
   const { secondary } = props;
+  const { toggleSidebar: sidebarHidden, setToggleSidebar } = useContext(SidebarContext) || {};
   const { colorMode, toggleColorMode } = useColorMode();
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -93,6 +97,16 @@ export default function HeaderLinks(props) {
         borderRadius="30px"
       />
       <SidebarResponsive routes={routes} />
+      {setToggleSidebar && (
+        <IconButton
+          display={{ base: 'none', xl: 'inline-flex' }}
+          variant="ghost" size="sm" icon={<IoMenuOutline />}
+          aria-label={sidebarHidden ? 'Show sidebar' : 'Hide sidebar'}
+          aria-expanded={!sidebarHidden}
+          aria-controls={sidebarHidden ? undefined : 'desktop-staff-sidebar'}
+          onClick={() => setToggleSidebar((hidden) => !hidden)}
+        />
+      )}
       <Button
         variant="no-hover"
         bg="transparent"

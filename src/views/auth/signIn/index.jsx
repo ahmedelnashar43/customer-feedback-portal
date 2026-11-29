@@ -35,7 +35,7 @@ function SignIn() {
   const cardBg = useColorModeValue('white', 'navy.800');
   const cardBorder = useColorModeValue('gray.100', 'whiteAlpha.100');
   const cardShadow = useColorModeValue(
-    '0 24px 64px rgba(81, 36, 62, 0.12), 0 8px 24px rgba(0,0,0,0.06)',
+    '0 14px 44px rgba(81, 36, 62, 0.10), 0 8px 24px rgba(0,0,0,0.06)',
     '0 24px 64px rgba(0, 0, 0, 0.4)',
   );
   const dividerColor = useColorModeValue('gray.200', 'whiteAlpha.200');
@@ -109,7 +109,7 @@ function SignIn() {
         as="form"
         onSubmit={handleSubmit}
         bg={cardBg}
-        borderRadius="28px"
+        borderRadius="18px"
         borderWidth="1px"
         borderColor={cardBorder}
         boxShadow={cardShadow}
@@ -245,3 +245,4 @@ function SignIn() {
 }
 
 export default SignIn;
+

@@ -40,7 +40,7 @@ function Sidebar(props) {
 
   // SIDEBAR
   return (
-    <Box display={{ base: "none", xl: "block" }} w="300px" position='fixed' minH='100%'>
+    <Box id="desktop-staff-sidebar" display={{ base: "none", xl: "block" }} w="300px" position='fixed' minH='100%'>
       <Box
         bg={sidebarBg}
         transition={variantChange}

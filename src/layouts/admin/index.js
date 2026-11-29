@@ -114,7 +114,7 @@ export default function Dashboard(props) {
             setToggleSidebar,
           }}
         >
-          <Sidebar routes={routes} display="none" {...rest} />
+          {!toggleSidebar && <Sidebar routes={routes} {...rest} />}
           <Box
             float="right"
             minHeight="100vh"
@@ -122,8 +122,8 @@ export default function Dashboard(props) {
             overflow="auto"
             position="relative"
             maxHeight="100%"
-            w={{ base: '100%', xl: 'calc( 100% - 300px )' }}
-            maxWidth={{ base: '100%', xl: 'calc( 100% - 300px )' }}
+            w={{ base: '100%', xl: toggleSidebar ? '100%' : 'calc(100% - 300px)' }}
+            maxWidth={{ base: '100%', xl: toggleSidebar ? '100%' : 'calc(100% - 300px)' }}
             transition="all 0.33s cubic-bezier(0.685, 0.0473, 0.346, 1)"
             transitionDuration=".2s, .2s, .35s"
             transitionProperty="top, bottom, width"
@@ -146,8 +146,9 @@ export default function Dashboard(props) {
             {getRoute() ? (
               <Box
                 mx="auto"
-                p={{ base: '20px', md: '30px' }}
-                pe="20px"
+                maxW="1550px"
+                px={{ base: '16px', md: '26px', xl: '32px' }}
+                pb={{ base: '24px', md: '36px' }}
                 minH="100vh"
                 pt="50px"
               >

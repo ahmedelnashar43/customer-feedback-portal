@@ -6,16 +6,16 @@ const Card = {
     flexDirection: 'column',
     width: '100%',
     position: 'relative',
-    borderRadius: '20px',
+    borderRadius: '16px',
     minWidth: '0px',
     wordWrap: 'break-word',
     bg: mode('#ffffff', 'navy.800')(props),
     boxShadow: mode(
-      '0 4px 24px rgba(81, 36, 62, 0.08)',
+      '0 6px 22px rgba(81, 36, 62, 0.06)',
       'unset',
     )(props),
-    borderWidth: mode('1px', '0')(props),
-    borderColor: mode('brand.100', 'transparent')(props),
+    borderWidth: '1px',
+    borderColor: mode('cream.200', 'navy.700')(props),
     backgroundClip: 'border-box',
   }),
 };
@@ -25,3 +25,4 @@ export const CardComponent = {
     Card,
   },
 };
+

@@ -23,7 +23,7 @@ function AuthIllustration(props) {
         position="relative"
         align="center"
         justify="center"
-        px={{ base: '20px', sm: '32px', md: '48px' }}
+        px={{ base: '16px', sm: '28px', md: '40px' }}
         py={{ base: '32px', md: '40px' }}
         overflowY="auto"
       >
@@ -33,13 +33,13 @@ function AuthIllustration(props) {
           position="relative"
           zIndex="1"
           w="100%"
-          maxW="420px"
+          maxW="450px"
           animation={`${fadeUp} 0.55s cubic-bezier(0.22, 1, 0.36, 1)`}
         >
           {children}
         </Box>
 
-        <Box position="relative" zIndex="1" w="100%" maxW="420px" mt="24px">
+        <Box position="relative" zIndex="1" w="100%" maxW="450px" mt="24px">
           <LoginFooter />
         </Box>
       </Flex>

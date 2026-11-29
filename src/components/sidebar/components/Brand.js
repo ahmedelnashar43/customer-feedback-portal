@@ -7,14 +7,14 @@ export function SidebarBrand() {
   const subtitleColor = useColorModeValue('secondaryGray.600', 'secondaryGray.400');
 
   return (
-    <Flex align="center" direction="column" px="12px" w="100%">
-      <PortalBrand variant="blend" size="md" maxW="100%" mb="12px" />
+    <Flex align="center" direction="column" px="12px" pt="6px" w="100%">
+      <PortalBrand variant="blend" size="md" maxW="100%" mb="8px" />
       <Text
         fontSize="xs"
         color={subtitleColor}
         fontWeight="600"
         textAlign="center"
-        mb="16px"
+        mb="14px"
         lineHeight="1.5"
       >
         Customer Feedback
