@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ownsWorkspace(workspaceId) {
+      return request.auth != null && request.auth.uid == workspaceId;
+    }
+
+    function bounded(value, min, max) {
+      return value is string && value.size() >= min && value.size() <= max;
+    }
+
+    function validSubmission(data) {
+      let fields = ['type', 'name', 'phone', 'email', 'address', 'location', 'message', 'attachmentLinks', 'createdAt'];
+      return data.keys().hasAll(fields) && data.keys().hasOnly(fields)
+        && data.type in ['complaint', 'suggestion']
+        && bounded(data.name, 1, 200) && bounded(data.phone, 1, 60)
+        && bounded(data.email, 0, 254) && bounded(data.address, 0, 500)
+        && bounded(data.location, 0, 200) && bounded(data.message, 1, 5000)
+        && bounded(data.attachmentLinks, 0, 2000) && data.createdAt == request.time;
+    }
+
+    match /workspaces/{workspaceId} {
+      allow read: if ownsWorkspace(workspaceId);
+      allow create, update: if ownsWorkspace(workspaceId)
+        && request.resource.data.keys().hasOnly(['intakeEnabled'])
+        && request.resource.data.intakeEnabled is bool;
+
+      match /complaints/{id} {
+        allow read, create, update, delete: if ownsWorkspace(workspaceId);
+      }
+
+      match /public_submissions/{id} {
+        allow read: if ownsWorkspace(workspaceId);
+        allow create: if get(/databases/$(database)/documents/workspaces/$(workspaceId)).data.intakeEnabled == true
+          && validSubmission(request.resource.data);
+      }
+    }
+  }
+}

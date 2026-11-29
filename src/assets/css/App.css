@@ -1,0 +1,26 @@
+option {
+  color: black;
+}
+
+/* Subtle background pattern */
+.chakra-ui-light body {
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(135, 68, 108, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(173, 111, 150, 0.04) 0%, transparent 40%);
+}
+
+/* Recharts — polished defaults */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke-opacity: 0.6;
+}
+
+.recharts-default-legend {
+  font-family: 'Segoe UI', system-ui, sans-serif !important;
+  font-size: 12px !important;
+}
+
+.recharts-tooltip-wrapper {
+  outline: none !important;
+  z-index: 10;
+}
